@@ -127,6 +127,73 @@ function base(kind,id){
  if(kind==='gold')return sh+`<circle cx="100" cy="100" r="90" fill="url(#${id}g)"/><circle cx="100" cy="100" r="90" fill="none" stroke="#fff3b0" stroke-width="1.6"/><circle cx="100" cy="100" r="82" fill="none" stroke="#a8690a" stroke-width="1.4" stroke-dasharray="3 3"/><circle cx="100" cy="100" r="72" fill="url(#${id}w)" stroke="#c9951e" stroke-width="2"/>`;
  if(kind==='bowl')return sh+`<circle cx="100" cy="100" r="90" fill="url(#${id}p)"/><circle cx="100" cy="100" r="90" fill="none" stroke="#b9a78a" stroke-width="1.5"/><circle cx="100" cy="100" r="82" fill="none" stroke="#c0281c" stroke-width="5"/><circle cx="100" cy="100" r="76" fill="none" stroke="#e8b83c" stroke-width="1.4"/><circle cx="100" cy="100" r="71" fill="#7a5226"/>`;
  return sh+`<circle cx="100" cy="100" r="90" fill="url(#${id}p)"/><circle cx="100" cy="100" r="90" fill="none" stroke="#b9a78a" stroke-width="1.5"/><circle cx="100" cy="100" r="81" fill="none" stroke="#c0281c" stroke-width="3"/><circle cx="100" cy="100" r="77" fill="none" stroke="#e8b83c" stroke-width="1"/><circle cx="100" cy="100" r="72" fill="url(#${id}w)" stroke="#d8cfbd" stroke-width="1.5"/>`}
+/* ===== 高難易度の新料理：専用イラスト（仙丹・龍王膳・龍肝鳳髄・饕餮宴・仙桃羹・玉液椀） ===== */
+const NA_GOLD=id=>`<linearGradient id="${id}tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b0"/><stop offset=".5" stop-color="#e6b13c"/><stop offset="1" stop-color="#a8690a"/></linearGradient>`;
+const NA_MIRROR=m=>m+`<g transform="translate(200 0) scale(-1 1)">${m}</g>`;
+/* 不老長寿の仙丹：赤い漆の盆で、金の丸薬が3つ光る */
+ART.xiandan=(R,id)=>{
+ const cloud=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M-16 6q-9 0-9-7t8-7q1-8 10-7q7-7 15 0q9-2 11 7q9 1 9 8t-9 6z" fill="none" stroke="#ffd34d" stroke-width="2.2" stroke-linejoin="round" opacity=".75"/>`;
+ const pill=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r*1.9}" fill="url(#${id}xh)"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${id}xp)" stroke="#a8560a" stroke-width="1.4"/><path d="M${x-r} ${y}A${r/2} ${r/2} 0 0 1 ${x} ${y}A${r/2} ${r/2} 0 0 0 ${x+r} ${y}" fill="none" stroke="#b8620a" stroke-width="1.3" opacity=".55"/><ellipse cx="${x-r*.38}" cy="${y-r*.42}" rx="${r*.3}" ry="${r*.17}" fill="#fff" opacity=".9" transform="rotate(-30 ${x-r*.38} ${y-r*.42})"/>`;
+ return `<defs><radialGradient id="${id}xp" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fff6c8"/><stop offset=".45" stop-color="#ffc83a"/><stop offset="1" stop-color="#c9741a"/></radialGradient><radialGradient id="${id}xh"><stop offset="0" stop-color="#ffe98a" stop-opacity=".85"/><stop offset="1" stop-color="#ffe98a" stop-opacity="0"/></radialGradient></defs>`
+  +`<circle cx="100" cy="102" r="60" fill="#a5281a"/><circle cx="100" cy="102" r="60" fill="none" stroke="#ffd34d" stroke-width="2.2"/><circle cx="100" cy="102" r="53" fill="none" stroke="#ffd34d" stroke-width="1" stroke-dasharray="2 4" opacity=".8"/>`
+  +cloud(56,96,.55)+cloud(146,96,.55)+cloud(100,140,.55)
+  +pill(100,84,15)+pill(77,121,15)+pill(123,121,15)
+  +PC.sparkle(60,68,0,1.1)+PC.sparkle(142,64,0,.9)+PC.sparkle(100,58,0,.8)+PC.sparkle(150,132,0,.8)+PC.sparkle(52,128,0,.8)};
+/* 龍王膳：蒸籠いっぱいの海の幸を、金の龍がぐるりと取り巻く */
+ART.ryuuouzen=(R,id)=>{
+ const R0=56,rad=a=>a*Math.PI/180,P=(a,r)=>[100+r*Math.cos(rad(a)),102+r*Math.sin(rad(a))],a0=-105,a1=185,[sx,sy]=P(a0,R0),[ex,ey]=P(a1,R0),[sx2,sy2]=P(a0,R0-2.5),[ex2,ey2]=P(a1,R0-2.5);
+ let spikes='';for(let a=a0+18;a<a1-28;a+=21){const[x1,y1]=P(a-5,R0+4),[x2,y2]=P(a,R0+13),[x3,y3]=P(a+5,R0+4);spikes+=`<path d="M${N(x1)} ${N(y1)}L${N(x2)} ${N(y2)}L${N(x3)} ${N(y3)}Z" fill="#d83a2a" stroke="#7a1a0a" stroke-width="1"/>`}
+ const head=G(ex,ey,a1+90,1.4,`<path d="M-6 -7q-9 -4 -15 -14M-6 7q-9 4 -15 14" stroke="#8a4a0a" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="M-7 -9q-10 -3 -12 6q2 -6 12 -5zM-7 9q-10 3 -12 -6q2 6 12 5z" fill="#d83a2a"/><ellipse cx="0" cy="0" rx="13" ry="9.5" fill="#ffc93a" stroke="#7a3a08" stroke-width="2"/><ellipse cx="12" cy="0" rx="7.5" ry="6" fill="#ffd95a" stroke="#7a3a08" stroke-width="2"/><circle cx="15" cy="-2.2" r="1.3" fill="#7a3a08"/><circle cx="15" cy="2.2" r="1.3" fill="#7a3a08"/><path d="M17 -4q9 -9 17 -4M17 4q9 9 17 4" stroke="#fff0a0" stroke-width="1.7" fill="none" stroke-linecap="round"/><circle cx="1" cy="-5.3" r="2.8" fill="#fff"/><circle cx="1" cy="5.3" r="2.8" fill="#fff"/><circle cx="1.6" cy="-5.3" r="1.5" fill="#c0261a"/><circle cx="1.6" cy="5.3" r="1.5" fill="#c0261a"/>`);
+ return `<circle cx="100" cy="102" r="69" fill="#f4e8c8"/><circle cx="100" cy="102" r="69" fill="none" stroke="#b88444" stroke-width="1.6"/>`
+  +[0,1,2,3,4,5].map(i=>{const a=i*60-90,x=100+Math.cos(rad(a))*27,y=102+Math.sin(rad(a))*27;return i%2?PC.scallop(x,y,0,1.75):PC.shrimp(x,y,a+90,1.7)}).join('')+PC.goldchili(100,102,-30,2.2)+PC.sparkle(100,102,0,.9)
+  +spikes
+  +`<path d="M${N(sx)} ${N(sy)}A${R0} ${R0} 0 1 1 ${N(ex)} ${N(ey)}" fill="none" stroke="#7a3a08" stroke-width="12.5" stroke-linecap="round"/><path d="M${N(sx)} ${N(sy)}A${R0} ${R0} 0 1 1 ${N(ex)} ${N(ey)}" fill="none" stroke="#ffc93a" stroke-width="9" stroke-linecap="round"/><path d="M${N(sx)} ${N(sy)}A${R0} ${R0} 0 1 1 ${N(ex)} ${N(ey)}" fill="none" stroke="#c9741a" stroke-width="9" stroke-dasharray="2 7" opacity=".55"/><path d="M${N(sx2)} ${N(sy2)}A${R0-2.5} ${R0-2.5} 0 1 1 ${N(ex2)} ${N(ey2)}" fill="none" stroke="#fff0a0" stroke-width="2" stroke-linecap="round" opacity=".8"/>`
+  +head+gloss(54,70,30)};
+/* 龍肝鳳髄：鳳凰の羽根を背に、艶やかな龍の肝。縁には翡翠の鱗 */
+ART.ryuukan=(R,id)=>{
+ const fe=(a,l)=>G(100,122,a,1,`<path d="M0 0C-13 ${-l*.35} -11 ${-l*.8} 0 ${-l}C11 ${-l*.8} 13 ${-l*.35} 0 0Z" fill="url(#${id}fe)" stroke="#7a2a04" stroke-width="1.2"/><path d="M0 -4V${-l+8}" stroke="#fff0b0" stroke-width="1" opacity=".8"/><ellipse cx="0" cy="${-l*.78}" rx="4.4" ry="6.4" fill="#2fb59a" stroke="#ffd34d" stroke-width="1.4"/><ellipse cx="0" cy="${-l*.78}" rx="1.8" ry="3" fill="#0e4a5a"/>`);
+ let scales='';for(let i=0;i<28;i++)scales+=`<path transform="rotate(${N(i*12.857)} 100 102)" d="M96 38.5a4 4 0 0 0 8 0" fill="none" stroke="#3fd0a8" stroke-width="1.5"/>`;
+ return `<defs><linearGradient id="${id}fe" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffd34d"/><stop offset=".55" stop-color="#ff8a1f"/><stop offset="1" stop-color="#d8281a"/></linearGradient><radialGradient id="${id}lv" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#d4465a"/><stop offset=".5" stop-color="#8a1a2c"/><stop offset="1" stop-color="#3a0812"/></radialGradient></defs>`
+  +`<circle cx="100" cy="102" r="64" fill="#4a0e1a"/><circle cx="100" cy="102" r="64" fill="none" stroke="#ffd34d" stroke-width="2"/>`+scales
+  +fe(-62,56)+fe(62,56)+fe(-31,68)+fe(31,68)+fe(0,76)
+  +`<g transform="translate(100 122) scale(.78) translate(-100 -112)"><ellipse cx="100" cy="136" rx="46" ry="6" fill="#000" opacity=".28"/>`
+  +`<path d="M60 112C56 92 80 84 98 92C116 82 142 94 140 114C138 134 114 142 100 136C84 144 62 132 60 112Z" fill="url(#${id}lv)" stroke="#2a0610" stroke-width="2"/><path d="M98 92C96 106 100 122 100 136" fill="none" stroke="#2a0610" stroke-width="2" opacity=".5"/>`
+  +`<ellipse cx="80" cy="102" rx="10" ry="4.2" fill="#fff" opacity=".42" transform="rotate(-20 80 102)"/><path d="M68 112q15 11 30 0t30 5" fill="none" stroke="#ffd34d" stroke-width="2.6" stroke-linecap="round"/>`
+  +[[120,128],[129,120],[112,130]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4.2" fill="#fff4d8" stroke="#e2c27a" stroke-width="1"/><circle cx="${p[0]-1.2}" cy="${p[1]-1.3}" r="1.3" fill="#fff"/>`).join('')+'</g>'
+  +PC.sparkle(52,70,0,1)+PC.sparkle(150,66,0,.9)+PC.sparkle(148,138,0,.8)};
+/* 饕餮宴：黒い鼎に浮かぶ、金の饕餮（神獣）の面 */
+ART.toutetsu=(R,id)=>{
+ const half=`<path d="M64 66C54 54 52 40 62 34C60 46 68 54 78 60Z" fill="url(#${id}tg)" stroke="#7a4a08" stroke-width="1.2"/><path d="M64 86Q78 72 96 84Q100 88 100 94Q82 88 64 96Z" fill="url(#${id}tg)" stroke="#7a4a08" stroke-width="1.2"/><circle cx="78" cy="99" r="11.5" fill="url(#${id}tg)" stroke="#7a4a08" stroke-width="1.2"/><circle cx="78" cy="99" r="7.5" fill="#c8281a"/><circle cx="78" cy="99" r="3.2" fill="#1a0508"/><circle cx="75.5" cy="96" r="1.7" fill="#fff"/><path d="M58 116h11v10h-8v-6h4" fill="none" stroke="#e6b13c" stroke-width="2" stroke-linejoin="round"/><path d="M72 128l6 11l5 -10z" fill="#fff3c4" stroke="#7a4a08" stroke-width="1"/><path d="M84 130l5 10l4 -9z" fill="#fff3c4" stroke="#7a4a08" stroke-width="1"/>`;
+ return `<defs>${NA_GOLD(id)}<radialGradient id="${id}tr" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7a1418" stop-opacity=".9"/><stop offset="1" stop-color="#7a1418" stop-opacity="0"/></radialGradient></defs>`
+  +`<circle cx="100" cy="102" r="70" fill="url(#${id}tr)"/>`
+  +`<path d="M100 56C128 56 148 76 148 102C148 130 128 148 100 148C72 148 52 130 52 102C52 76 72 56 100 56Z" fill="#2a0d12" stroke="url(#${id}tg)" stroke-width="3"/>`
+  +NA_MIRROR(half)
+  +`<path d="M100 84C95 94 94 102 90 108Q100 114 110 108C106 102 105 94 100 84Z" fill="url(#${id}tg)" stroke="#7a4a08" stroke-width="1.2"/><circle cx="95" cy="106" r="1.8" fill="#2a0d12"/><circle cx="105" cy="106" r="1.8" fill="#2a0d12"/>`
+  +`<path d="M68 124Q100 152 132 124Q100 136 68 124Z" fill="#7a1418" stroke="url(#${id}tg)" stroke-width="2"/><path d="M100 58q-6 9 0 16q6 -7 0 -16z" fill="#ff5a2a" stroke="#ffd34d" stroke-width="1.2"/>`
+  +PC.sparkle(44,70,0,1)+PC.sparkle(158,76,0,.8)+PC.sparkle(150,142,0,.9)+PC.sparkle(50,138,0,.8)};
+/* 仙桃羹：桃色のとろみ羹に、大きな仙桃がぽっかり浮かぶ */
+ART.sentou=(R,id)=>{
+ let petals='';for(let i=0;i<7;i++){const a=i*.9+R()*.4,r=54+R()*7;petals+=`<ellipse cx="${N(100+Math.cos(a)*r)}" cy="${N(102+Math.sin(a)*r*.92)}" rx="5" ry="2.6" fill="#ffd0dc" stroke="#f08aa0" stroke-width=".7" transform="rotate(${(a*57)|0} ${N(100+Math.cos(a)*r)} ${N(102+Math.sin(a)*r*.92)})"/>`}
+ return liq(id,'#fff0e6','#ffc4ae','#e8826e')
+  +`<defs><radialGradient id="${id}pc" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#fff3e0"/><stop offset=".45" stop-color="#ffbfa8"/><stop offset="1" stop-color="#ff7a90"/></radialGradient></defs>`
+  +petals
+  +`<ellipse cx="102" cy="140" rx="34" ry="5" fill="#a84a3a" opacity=".3"/>`
+  +`<path d="M100 76C128 70 144 96 138 116C132 140 110 146 100 144C90 146 68 138 62 116C56 94 74 70 100 76Z" fill="url(#${id}pc)" stroke="#c24a5c" stroke-width="2"/><path d="M100 78C92 96 94 122 104 144" fill="none" stroke="#c24a5c" stroke-width="1.6" opacity=".55"/>`
+  +`<ellipse cx="80" cy="96" rx="8" ry="13" fill="#fff" opacity=".4" transform="rotate(20 80 96)"/><ellipse cx="124" cy="124" rx="9" ry="6" fill="#ff5a78" opacity=".3"/>`
+  +`<path d="M100 76q-1 -8 5 -12" stroke="#5a3a14" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M102 74C110 60 126 58 134 64C126 74 112 78 102 74Z" fill="#7dbb3a" stroke="#3c5a14" stroke-width="1.4"/><path d="M104 73Q118 67 130 64" stroke="#3c5a14" stroke-width="1" fill="none"/>`
+  +PC.sparkle(60,66,0,.9)+PC.sparkle(144,138,0,.8)+PC.sparkle(142,64,0,.7)};
+/* 玉液椀：濁りのない翡翠色の甘露に、ひとしずくの波紋 */
+ART.gyokueki=(R,id)=>{
+ const rip=[[12,.95,2],[26,.75,1.8],[40,.55,1.5],[54,.32,1.2]].map(p=>`<ellipse cx="100" cy="104" rx="${p[0]}" ry="${N(p[0]*.9)}" fill="none" stroke="#fff" stroke-width="${p[2]}" opacity="${p[1]}"/>`).join('');
+ const fl=[[62,78,0],[138,86,40],[76,138,80],[132,134,120],[100,52,160]].map(p=>`<path transform="translate(${p[0]} ${p[1]}) rotate(${p[2]})" d="M-4 -1L-1 -4L4 -2L3 2L-2 4Z" fill="#ffd34d" stroke="#c9951e" stroke-width=".8"/>`).join('');
+ return liq(id,'#ecfff5','#8fe3c0','#2f9c78')
+  +`<defs><linearGradient id="${id}dr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b8f0d8"/></linearGradient></defs>`
+  +rip+fl
+  +`<path d="M100 62C93 74 89 83 93 90C96 95 104 95 107 90C111 83 107 74 100 62Z" fill="url(#${id}dr)" stroke="#5ac2a0" stroke-width="1.4"/><ellipse cx="97" cy="82" rx="2" ry="4.5" fill="#fff" opacity=".9" transform="rotate(12 97 82)"/>`
+  +`<path d="M44 84A60 60 0 0 1 86 46" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/>`
+  +PC.sparkle(150,70,0,.9)+PC.sparkle(54,130,0,.8)};
+KIND.xiandan='gold';KIND.ryuuouzen='steamer';KIND.ryuukan='gold';KIND.toutetsu='pot';KIND.sentou='bowl';KIND.gyokueki='bowl';
+
 let _n=0;
 window.dishArt=function(dish,q,small){
  const id='ds'+(++_n),R=(function(){let s=1;for(const c of dish.id)s=(s*31+c.charCodeAt(0))%2147483;let st=s||7;return function(){st=(st*9301+49297)%233280;return st/233280}})(),kind=KIND[dish.id]||'plate',f=ART[dish.id]||ART.empty;
